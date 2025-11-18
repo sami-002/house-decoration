@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scandi Furnish — Minimal Furniture Shop</title>
+
+    <!-- Bootstrap 5 (grid & utilities) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+      /* Color palette */
+      :root{
+        --bg: #ffffff;
+        --card: #f5f5f5;
+        --accent: #bfa18a;
+        --accent-dark: #9b7a5f;
+        --muted:#9a948f;
+        --text:#222222;
+      }
+
+      html,body{height:100%;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; color:var(--text);}
+      a{color:var(--accent-dark);text-decoration:none}
+      a:hover{text-decoration:underline}
+
+      
+
+      /* Hero */
+      .hero{padding:4.5rem 0}
+      .hero .headline{font-family:'Playfair Display',serif;font-size:48px;line-height:1.05;margin-bottom:.8rem}
+      .hero p.lead{max-width:45ch;color:var(--muted);margin-bottom:1.25rem}
+      .btn-ghost{background:transparent;border:none;color:var(--text);padding:0;font-weight:600}
+      .hero-image{background:transparent;display:flex;align-items:center;justify-content:center}
+      .chair-img{max-width:420px;width:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.06));}
+
+      /* Feature tiles */
+      .feature-tile{background:var(--card);border-radius:6px;padding:1rem;display:flex;gap:1rem;align-items:center}
+      .feature-tile img{width:120px;height:80px;object-fit:cover;border-radius:4px}
+      .feature-tile h5{margin:0;font-size:1rem}
+      .feature-tile p{margin:0;color:var(--muted);font-size:.85rem}
+
+      /* Icon row */
+      .icon-row{padding:2.5rem 0;border-top:1px solid rgba(0,0,0,0.04);border-bottom:1px solid rgba(0,0,0,0.04)}
+      .icon-row .icon{font-size:26px;color:var(--muted);margin-bottom:.35rem}
+      .icon-row p{margin:0;font-size:.9rem}
+
+      /* Shop by categories */
+      .section-title{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:1rem}
+      .filters{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
+
+      /* Product cards */
+      .product-card{background:var(--card);padding:1.15rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.03);text-align:left}
+      .product-card .img-wrap{background:#fff;padding:1rem;border-radius:6px;display:flex;align-items:center;justify-content:center}
+      .product-card img{max-width:100%;height:220px;object-fit:contain}
+      .badge-sale{position:absolute;right:12px;top:12px;background:#ff6b6b;color:#fff;padding:4px 8px;border-radius:16px;font-size:.75rem}
+      .price{font-weight:700;margin-top:.5rem}
+      .price .old{color:var(--muted);text-decoration:line-through;font-weight:400;margin-left:.6rem;font-size:.9rem}
+
+      /* Footer */
+      .site-footer{background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02));padding:3rem 0;margin-top:3rem}
+      .subscribe-input{border-radius:999px;padding:.6rem 1rem;border:1px solid rgba(0,0,0,0.06);background:transparent}
+      .btn-sub{background:var(--text);color:#fff;border-radius:999px;padding:.55rem 1.1rem;border:none}
+
+      /* Responsive tweaks */
+      @media(max-width:991px){
+        .hero{padding:2.5rem 0}
+        .hero .headline{font-size:34px}
+        .chair-img{max-width:320px}
+      }
+
+    </style>
+  </head>
+  <body>
+
+   <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" data-aos="fade-down" data-aos-duration="800">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <div class="logo-icon">
+            <img
+              src="logo/Desenho_de_logotipo_de_modelo_simples_de_empresa_de_construção___Vetor_Premium-removebg-preview.png"
+              alt=""
+              style="width: 70px"
+            />
+          </div>
+          <div>
+            <span>XTRA</span><br />
+            <small>BUSINESS</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link " href="index.html">Home</a>
+            </li>
+            <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="Services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Pages <i class="fa-solid fa-angle-down"></i>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="FAQ.html">FAQ</a></li>
+                <li><a class="dropdown-item" href="Team.html">Team</a></li>
+                <li><a class="dropdown-item" href="#">Cart</a></li>
+                <li><a class="dropdown-item" href="#">My Account</a></li>
+                <li><a class="dropdown-item" href="#">Dropdown Menu</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <button class="btn btn-consult" data-aos="zoom-in" data-aos-delay="300">Free Consultation</button>
+      </div>
+    </nav>
+
+   
+
+    <!-- HERO -->
+    <section class="container hero my-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="headline">Flexible<br/>Chair</h1>
+          <p class="lead">Nam liber tempor soluta nobis eleifend option congue nihil imperdiet doming quod mazim placerat facer possim assume.</p>
+          <button class="btn-ghost" onclick="addToCart()">SHOP NOW →</button>
+        </div>
+        <div class="col-lg-6 hero-image text-end">
+          <!-- Replace the src below with your product studio photo -->
+          <img class="chair-img" src="https://images.unsplash.com/photo-1505691723518-36a6b9b4a8b7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Modern armchair">
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature tiles -->
+    <section class="container mb-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="feature-tile">
+            <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="chairs">
+            <div>
+              <h5>Chairs</h5>
+              <p>Nam liber tempor soluta eleifend option</p>
+              <a href="#">View Collection →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-tile">
+            <img src="https://images.unsplash.com/photo-1540911164522-6c6bed6b4d2b?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="stools">
+            <div>
+              <h5>Stools</h5>
+              <p>Nam liber tempor soluta eleifend option</p>
+              <a href="#">View Collection →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-tile">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="tables">
+            <div>
+              <h5>Tables</h5>
+              <p>Nam liber tempor soluta eleifend option</p>
+              <a href="#">View Collection →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon row -->
+    <section class="container icon-row text-center">
+      <div class="row text-center">
+        <div class="col-md-4 mb-3">
+          <div class="icon">🚚</div>
+          <p class="fw-bold">Free Shipping Worldwide</p>
+          <p class="small text-muted">Fast delivery on all orders</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="icon">🔁</div>
+          <p class="fw-bold">Money Back Guarantee</p>
+          <p class="small text-muted">30-day return policy</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="icon">💬</div>
+          <p class="fw-bold">Customer Support 24/7</p>
+          <p class="small text-muted">We’re here to help</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop By Categories + Product Grid -->
+    <section class="container mt-5">
+      <div class="text-center mb-3">
+        <h2 class="section-title">Shop By Categories</h2>
+        <div class="filters">Interior &nbsp;&nbsp; / &nbsp;&nbsp; Chairs &nbsp;&nbsp; / &nbsp;&nbsp; Decors &nbsp;&nbsp; / &nbsp;&nbsp; Tables &nbsp;&nbsp; / &nbsp;&nbsp; Lights</div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-4">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3"><img src="https://images.unsplash.com/photo-1549187774-b4d5b2f3f6f5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Product 1"></div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Pellentesque Habitant</div>
+            <div class="price">$19.00 <span class="old">$23.00</span></div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <div class="img-wrap mb-3"><img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Product 2"></div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Quam A Voluptate</div>
+            <div class="price">$20.00</div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-4">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3"><img src="https://images.unsplash.com/photo-1540574364687-9f1f0f5b2a7b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Product 3"></div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Pellentesque At</div>
+            <div class="price">$37.00 <span class="old">$39.00</span></div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-4">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Product 4"></div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Pede Tempor</div>
+            <div class="price">$33.00 <span class="old">$36.00</span></div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="col-md-4">
+          <div class="product-card">
+            <div class="img-wrap mb-3"><img src="https://images.unsplash.com/photo-1505691723518-36a6b9b4a8b7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Product 5"></div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Nullam Mollis</div>
+            <div class="price">$19.00</div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="col-md-4">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3"><img src="https://images.unsplash.com/photo-1544986581-efac024faf62?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Product 6"></div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Natoque Penatibus</div>
+            <div class="price">$23.00 <span class="old">$26.00</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-outline-dark rounded-pill px-4" onclick="viewAll()">View All Products</button>
+      </div>
+
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <!-- Footer Column 1: Brand and Social -->
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="footer-title">BuildCo</h5>
+                    <p>Your trusted partner in construction. We deliver high-quality projects and exceptional service.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <!-- Footer Column 2: Quick Links -->
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 3: Latest Projects -->
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="footer-title">Latest Projects</h5>
+                    <div class="footer-thumbs">
+                        <img src="testmonial/download (12).jpeg" alt="">
+                        <img src="testmonial/Modern Living Room Designs _ Living Room Decor _ Luxury Living Room.jpeg" alt="">
+                        <img src="testmonial/scandinavian living rooms.jpeg" alt="">
+                        <img src="About-photo/download (13).jpeg" alt="">
+                    </div>
+                </div>
+                <!-- Footer Column 4: Contact Info -->
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <p><i class="fa fa-phone-alt"></i> +1 234 567 890</p>
+                    <p><i class="fa fa-envelope"></i> info@buildco.com</p>
+                    <p><i class="fa fa-map-marker-alt"></i> 123 Construction Ave, Builder City</p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <p class="text-center mt-3">© 2023 BuildCo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+
+    <!-- Bootstrap JS (optional) + small custom JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // simple cart demo
+      let cart = 0;
+      function addToCart(){ cart++; document.getElementById('cartCount').textContent = cart; document.getElementById('cartCount').style.display = 'inline-block'; }
+      function viewAll(){ alert('Replace with navigation to full product listing.'); }
+
+      // hide cart badge if zero
+      document.addEventListener('DOMContentLoaded', ()=>{
+        const badge = document.getElementById('cartCount');
+        if (!badge || badge.textContent.trim() === '0') badge.style.display = 'none';
+      });
+    </script>
+  </body>
+</html>

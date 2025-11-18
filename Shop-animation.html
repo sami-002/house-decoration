@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scandi Furnish — Minimal Furniture Shop (Animated)</title>
+
+    <!-- Bootstrap 5 (grid & utilities) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+      <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Project styles (main.css) - centralize header/footer styles here -->
+    <link rel="stylesheet" href="main.css" />
+
+    <style>
+      /* Color palette */
+      :root {
+        --bg: #ffffff;
+        --card: #f5f5f5;
+        --accent: #bfa18a;
+        --accent-dark: #9b7a5f;
+        --muted: #9a948f;
+        --text: #222222;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: var(--bg);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        color: var(--text);
+      }
+      a {
+        color: var(--accent-dark);
+        text-decoration: none;
+      }
+      /* a:hover {
+        text-decoration: underline;
+      } */
+
+      /* ---------- Motion system ---------- */
+      .will-change-transform {
+        will-change: transform, opacity;
+      }
+
+      /* subtle floating for product or hero images */
+      @keyframes floatY {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      /* small pop for buttons */
+      @keyframes popIn {
+        0% {
+          transform: scale(0.96);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* slide-up for cards */
+      @keyframes slideUp {
+        0% {
+          transform: translateY(10px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        padding: 6rem 0;
+      }
+      .hero .headline {
+        font-family: "Playfair Display", serif;
+        font-size: 48px;
+        line-height: 1.05;
+        margin-bottom: 0.8rem;
+        opacity: 0;
+        transform: translateY(6px);
+        animation: popIn 0.6s ease forwards 0.15s;
+      }
+      .hero p.lead {
+        max-width: 45ch;
+        color: var(--muted);
+        margin-bottom: 1.25rem;
+        opacity: 0;
+        transform: translateY(6px);
+        animation: popIn 0.6s ease forwards 0.25s;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: none;
+        color: var(--text);
+        padding: 0;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .btn-ghost::after {
+        content: "→";
+        opacity: 0;
+        transform: translateX(-6px);
+        transition: transform 0.28s ease, opacity 0.28s ease;
+      }
+      .btn-ghost:hover::after {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      .hero-image {
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .chair-img {
+        max-width: 420px;
+        width: 100%;
+        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.06));
+        transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .chair-img:hover {
+        transform: translateY(-8px) rotate(-1deg) scale(1.02);
+      }
+      .chair-img.float {
+        animation: floatY 6s ease-in-out infinite;
+      }
+
+      /* Feature tiles */
+      .feature-tile {
+        background: var(--card);
+        border-radius: 8px;
+        padding: 1rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        transform: translateY(6px);
+        opacity: 0;
+        animation: slideUp 0.6s ease forwards;
+      }
+      .feature-tile img {
+        width: 120px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 6px;
+        transition: transform 0.35s ease;
+      }
+      .feature-tile:hover img {
+        transform: scale(1.04);
+      }
+      .feature-tile h5 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .feature-tile p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      /* Icon row */
+      .icon-row {
+        padding: 2.5rem 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.04);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      }
+      .icon-row .icon {
+        font-size: 28px;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+        transition: transform 0.25s ease;
+      }
+      .icon-row .col-md-4:hover .icon {
+        transform: translateY(-6px);
+      }
+      .icon-row p {
+        margin: 0;
+        font-size: 0.9rem;
+      }
+
+      /* Shop by categories */
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        margin-bottom: 1rem;
+      }
+      .filters {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Product cards */
+      .product-card {
+        background: var(--card);
+        padding: 1.15rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(12, 12, 12, 0.04);
+        text-align: left;
+        transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.2, 1),
+          box-shadow 0.36s;
+        position: relative;
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 45px rgba(20, 20, 20, 0.08);
+      }
+      .product-card .img-wrap {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .product-card img {
+        max-width: 100%;
+        height: 220px;
+        object-fit: contain;
+        transition: transform 0.6s ease;
+      }
+      .product-card:hover img {
+        transform: scale(1.03);
+      }
+      .badge-sale {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        background: #ff6b6b;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 16px;
+        font-size: 0.75rem;
+        transform: translateY(-6px);
+        opacity: 0;
+        animation: popIn 0.45s ease forwards 0.12s;
+      }
+      .price {
+        font-weight: 700;
+        margin-top: 0.5rem;
+      }
+      .price .old {
+        color: var(--muted);
+        text-decoration: line-through;
+        font-weight: 400;
+        margin-left: 0.6rem;
+        font-size: 0.9rem;
+      }
+
+      .subscribe-input {
+        border-radius: 999px;
+        padding: 0.6rem 1rem;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: transparent;
+      }
+      .btn-sub {
+        background: var(--text);
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.55rem 1.1rem;
+        border: none;
+      }
+
+      /* navbar micro interactions */
+      .navbar {
+        transition: backdrop-filter 0.25s ease, background-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      /* small responsive tweaks */
+      @media (max-width: 991px) {
+        .hero {
+          padding: 3.5rem 0;
+        }
+        .hero .headline {
+          font-size: 34px;
+        }
+        .chair-img {
+          max-width: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg fixed-top"
+      data-aos="fade-down"
+      data-aos-duration="800"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex gap-2 align-items-center" href="#">
+          <div class="logo-icon">
+            <img
+              src="logo/Desenho_de_logotipo_de_modelo_simples_de_empresa_de_construção___Vetor_Premium-removebg-preview.png"
+              alt=""
+              style="width: 64px"
+            />
+          </div>
+          <div>
+            <span>XTRA</span><br />
+            <small>BUSINESS</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="blog.html">Blog</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle active"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Pages <i class="fa-solid fa-angle-down"></i>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="FAQ.html">FAQ</a></li>
+                <li><a class="dropdown-item" href="Team.html">Team</a></li>
+                <li><a class="dropdown-item active" href="Shop-animation.html">Shop</a></li>
+                <li><a class="dropdown-item" href="Ragistration.html">Ragistration</a></li>
+                <li><a class="dropdown-item" href="Ragistration.html">Dropdown Menu</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <button class="btn btn-consult" data-aos="zoom-in" data-aos-delay="300">
+          Free Consultation
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="container hero my-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+          <h1 class="headline">Flexible<br />Chair</h1>
+          <p class="lead">
+            Nam liber tempor soluta nobis eleifend option congue nihil imperdiet
+            doming quod mazim placerat facer possim assume.
+          </p>
+          <button class="btn-ghost" onclick="addToCart()" aria-label="Shop now">
+            SHOP NOW
+          </button>
+        </div>
+        <div
+          class="col-lg-6 hero-image text-end"
+          data-aos="zoom-in"
+          data-aos-delay="200"
+        >
+          <!-- Replace the src below with your product studio photo -->
+          <img
+            class="chair-img float"
+            src="high-quality/download (11)_LE_ultra_custom.jpg"
+            alt="Modern armchair"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature tiles -->
+    <section class="container mb-4">
+      <div class="row g-3">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="120">
+          <div class="feature-tile">
+            <img
+              src="Services/download (11).jpeg"
+              alt="chairs"
+            />
+            <div>
+              <h5>Chairs</h5>
+              <p>Nam liber tempor soluta eleifend option</p>
+              <a href="#">View Collection →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="180">
+          <div class="feature-tile">
+            <img
+              src="Services/download (12).jpeg"
+              alt="stools"
+            />
+            <div>
+              <h5>Stools</h5>
+              <p>Nam liber tempor soluta eleifend option</p>
+              <a href="#">View Collection →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="240">
+          <div class="feature-tile">
+            <img
+              src="Services/download (13).jpeg"
+              alt="tables"
+            />
+            <div>
+              <h5>Tables</h5>
+              <p>Nam liber tempor soluta eleifend option</p>
+              <a href="#">View Collection →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon row -->
+    <section class="container icon-row text-center">
+      <div class="row text-center">
+        <div class="col-md-4 mb-3" data-aos="flip-left" data-aos-delay="120">
+          <div class="icon">🚚</div>
+          <p class="fw-bold">Free Shipping Worldwide</p>
+          <p class="small text-muted">Fast delivery on all orders</p>
+        </div>
+        <div class="col-md-4 mb-3" data-aos="flip-left" data-aos-delay="180">
+          <div class="icon">🔁</div>
+          <p class="fw-bold">Money Back Guarantee</p>
+          <p class="small text-muted">30-day return policy</p>
+        </div>
+        <div class="col-md-4 mb-3" data-aos="flip-left" data-aos-delay="240">
+          <div class="icon">💬</div>
+          <p class="fw-bold">Customer Support 24/7</p>
+          <p class="small text-muted">We’re here to help</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop By Categories + Product Grid -->
+    <section class="container mt-5">
+      <div class="text-center mb-3">
+        <h2 class="section-title">Shop By Categories</h2>
+        <div class="filters">
+          Interior &nbsp;&nbsp; / &nbsp;&nbsp; Chairs &nbsp;&nbsp; /
+          &nbsp;&nbsp; Decors &nbsp;&nbsp; / &nbsp;&nbsp; Tables &nbsp;&nbsp; /
+          &nbsp;&nbsp; Lights
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="120">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3">
+              <img
+                src="Services/download (14).jpeg"
+                alt="Product 1"
+              />
+            </div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Pellentesque Habitant</div>
+            <div class="price">$19.00 <span class="old">$23.00</span></div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+          <div class="product-card">
+            <div class="img-wrap mb-3">
+              <img
+                src="Services/Knaack U-Shaped Velvet Oversized Sectional Sofa  brownVelvet.jpeg"
+                alt="Product 2"
+              />
+            </div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Quam A Voluptate</div>
+            <div class="price">$20.00</div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3">
+              <img
+                src="Services/Luxurious Minimalist Living Room Inspiration.jpeg"
+                alt="Product 3"
+              />
+            </div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Pellentesque At</div>
+            <div class="price">$37.00 <span class="old">$39.00</span></div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="240">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3">
+              <img
+                src="Services/Sectional Sofas - Overstock.jpeg"
+                alt="Product 4"
+              />
+            </div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Pede Tempor</div>
+            <div class="price">$33.00 <span class="old">$36.00</span></div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="280">
+          <div class="product-card">
+            <div class="img-wrap mb-3">
+              <img
+                src="Blog/Cozy Living Room Decoration.jpeg"
+                alt="Product 5"
+              />
+            </div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Nullam Mollis</div>
+            <div class="price">$19.00</div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="320">
+          <div class="product-card position-relative">
+            <span class="badge-sale">Sale</span>
+            <div class="img-wrap mb-3">
+              <img
+                src="Blog/Cozy Minimalist Living & Dining Room with Natural Warmth.jpeg"
+                alt="Product 6"
+              />
+            </div>
+            <div class="small text-muted">☆☆☆☆☆</div>
+            <div class="mt-2">Natoque Penatibus</div>
+            <div class="price">$23.00 <span class="old">$26.00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="380">
+        <button
+          class="btn btn-outline-dark rounded-pill px-4"
+          onclick="viewAll()"
+        >
+          View All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="mt-5 site-footer">
+      <div class="container">
+        <div class="row">
+          <!-- Footer Column 1: Brand and Social -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <h5 class="footer-title">BuildCo</h5>
+            <p>
+              Your trusted partner in construction. We deliver high-quality
+              projects and exceptional service.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <!-- Footer Column 2: Quick Links -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="160">
+            <h5 class="footer-title">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Our Services</a></li>
+              <li><a href="#">Projects</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <!-- Footer Column 3: Latest Projects -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="220">
+            <h5 class="footer-title">Latest Projects</h5>
+            <div class="footer-thumbs d-flex">
+              <img src="testmonial/download (12).jpeg" alt="" />
+              <img
+                src="testmonial/Modern Living Room Designs _ Living Room Decor _ Luxury Living Room.jpeg"
+                alt=""
+              />
+              <img src="testmonial/scandinavian living rooms.jpeg" alt="" />
+              <img src="About-photo/download (13).jpeg" alt="" />
+            </div>
+          </div>
+          <!-- Footer Column 4: Contact Info -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="280">
+            <h5 class="footer-title">Contact Us</h5>
+            <p><i class="fa fa-phone-alt"></i> +1 234 567 890</p>
+            <p><i class="fa fa-envelope"></i> info@buildco.com</p>
+            <p>
+              <i class="fa fa-map-marker-alt"></i> 123 Construction Ave, Builder
+              City
+            </p>
+          </div>
+        </div>
+        <hr style="border-color: rgba(255, 255, 255, 0.1)" />
+        <p class="text-center mt-3">© 2023 BuildCo. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (optional) + AOS JS + small custom JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 800, once: true, easing: "ease-out-cubic" });
+
+      // simple cart demo
+      let cart = 0;
+      function addToCart() {
+        cart++;
+        const badge = document.getElementById("cartCount");
+        if (badge) {
+          badge.textContent = cart;
+          badge.style.display = "inline-block";
+        }
+        // small floating feedback
+        const btn = document.querySelector(".btn-ghost");
+        btn.animate(
+          [
+            { transform: "translateY(0)" },
+            { transform: "translateY(-6px)" },
+            { transform: "translateY(0)" },
+          ],
+          { duration: 350, easing: "cubic-bezier(.2,.9,.2,1)" }
+        );
+      }
+      function viewAll() {
+        alert("Replace with navigation to full product listing.");
+      }
+
+      // navbar background on scroll
+      const nav = document.querySelector(".navbar");
+      const hero = document.querySelector(".hero");
+      function checkNav() {
+        if (window.scrollY > 20) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      }
+      document.addEventListener("scroll", checkNav);
+      document.addEventListener("DOMContentLoaded", () => {
+        checkNav();
+        const badge = document.getElementById("cartCount");
+        if (!badge || badge.textContent.trim() === "0")
+          if (badge) badge.style.display = "none";
+
+        // stagger animations for product cards using AOS refresh (helps in some browsers)
+        setTimeout(() => AOS.refresh(), 400);
+      });
+    </script>
+  </body>
+</html>

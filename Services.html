@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Construction — Minimal Service Page</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+     <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <!-- AOS CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+    <link rel="stylesheet" href="main.css" />
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --muted: #9b968f;
+        --accent: #6b655f;
+        --card: #fff;
+        --overlay: rgba(24, 23, 22, 0.45);
+        --radius: 12px;
+      }
+
+      body {
+        background: var(--bg);
+        color: #2b2a27;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      /* ---------- Header / Hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 56vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-bottom-left-radius: var(--radius);
+        border-bottom-right-radius: var(--radius);
+      }
+      .hero .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url(Home-Photo/Elegant\ Home\ Decor_LE_upscale_ultra_x4_size_of_changes_10_intensity_10.jpg);
+        background-size: cover;
+        background-position: center;
+        filter: saturate(0.85) contrast(0.9) brightness(0.65);
+        transform: scale(1.02) translateZ(0);
+        will-change: transform;
+      }
+      /* subtle overlay for better contrast */
+      .hero .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.18),
+          rgba(0, 0, 0, 0.35)
+        );
+        pointer-events: none;
+      }
+      .hero .container {
+        position: relative;
+        z-index: 2;
+      }
+      .hero .hero-content {
+        text-align: center;
+        color: #fff;
+        padding: 4rem 1rem;
+        max-width: 930px;
+        margin: 0 auto;
+      }
+      .hero h1 {
+        letter-spacing: 1px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+      }
+      .hero p.lead {
+        max-width: 720px;
+        margin: 0 auto 1.2rem;
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 500;
+      }
+      .hero .btn-ghost {
+        border-radius: 999px;
+        padding: 0.5rem 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        color: #fff;
+        background: transparent;
+        margin: 0 0.3rem;
+      }
+      .hero .btn-solid {
+        border-radius: 999px;
+        padding: 0.5rem 1.25rem;
+        color: var(--accent);
+        background: #fff;
+        border: none;
+        margin: 0 0.3rem;
+        font-weight: 600;
+      }
+
+      /* ---------- Section 2: paragraph + 3 photos ---------- */
+      .section-intro {
+        padding: 3.2rem 0;
+      }
+      .intro-text h3 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .intro-text p {
+        color: var(--muted);
+      }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .photo-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #fff;
+        min-height: 190px;
+        box-shadow: 0 8px 18px rgba(21, 20, 19, 0.06);
+        transform-origin: center;
+      }
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .photo-card:hover img {
+        transform: scale(1.06) translateX(6px);
+      }
+
+      /* sliding button from left */
+      .photo-card .cta-slide {
+        position: absolute;
+        left: -100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        transition: left 0.38s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.3s;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .photo-card:hover .cta-slide {
+        left: 14px;
+        opacity: 1;
+      }
+      .cta-slide i {
+        height: 26px;
+        width: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid #e6e1db;
+      }
+      /* make CTA reachable via keyboard focus (also animate in) */
+      .photo-card .cta-slide:focus {
+        outline: 3px solid rgba(0, 0, 0, 0.08);
+      }
+
+      /* ---------- Testimonials (carousel showing 4 per slide) ---------- */
+      .testimonials {
+        padding: 3.2rem 0;
+      }
+      .testimonials .carousel-item {
+        padding: 1rem 0;
+      }
+      .testimonials .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .testimonial-card {
+        background: rgba(24, 23, 22, 0.06);
+        border-radius: 8px;
+        padding: 8px;
+        display: block;
+        overflow: hidden;
+        min-height: 130px;
+      }
+      .testimonial-card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        display: block;
+        border-radius: 6px;
+      }
+
+      /* ---------- Section 4 (media + text) ---------- */
+      .feature {
+        padding: 3.2rem 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+      .feature .feature-img {
+        border-radius: 8px;
+        overflow: hidden;
+        min-height: 260px;
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 991px) {
+        .photo-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .testimonial-card img {
+          height: 100px;
+        }
+        .feature {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 576px) {
+        .photo-grid {
+          grid-template-columns: 1fr;
+        }
+        .testimonials .testimonial-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero {
+          min-height: 46vh;
+        }
+      }
+
+      /* small tweak so fixed header (if any) doesn't hide anchored content */
+      main {
+        padding-top: 24px;
+      }
+      /* Remove horizontal scroll */
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      /* Ensure hero-bg and other full-width elements stay within viewport */
+      .hero,
+      .hero .hero-bg,
+      .section-intro,
+      .photo-grid,
+      .feature,
+      .carousel-inner img,
+      .testimonials .testimonial-grid {
+        max-width: 100vw;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg fixed-top bg-white"
+      data-aos="fade-down"
+      data-aos-duration="800"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <div class="logo-icon">
+            <img
+              src="logo/Desenho_de_logotipo_de_modelo_simples_de_empresa_de_construção___Vetor_Premium-removebg-preview.png"
+              alt=""
+              style="width: 70px"
+            />
+          </div>
+          <div>
+            <span>XTRA</span><br />
+            <small>BUSINESS</small>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="about.html">About</a>
+            </li>
+            <li class="nav-item"><a class="nav-link active" href="Services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Pages <i class="fa-solid fa-angle-down"></i>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="FAQ.html">FAQ</a></li>
+                <li><a class="dropdown-item" href="Team.html">Team</a></li>
+                <li><a class="dropdown-item" href="Shop-animation.html">shop</a></li>
+                <li><a class="dropdown-item" href="Ragistration.html">Ragistration</a></li>
+                <li><a class="dropdown-item" href="Ragistration.html">Dropdown Menu</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <button class="btn btn-consult" data-aos="zoom-in" data-aos-delay="300">
+          Free Consultation
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero mb-4">
+      <div class="hero-bg" aria-hidden="true" id="heroBg"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container py-5 my-5">
+        <div class="hero-content" data-aos="zoom-in" data-aos-duration="900">
+          <h1>Modern Construction & Design</h1>
+          <p class="lead">
+            Creating elegant and functional spaces — from planning to finish. We
+            build with care, precision and minimalist aesthetics.
+          </p>
+          <div class="d-flex justify-content-center">
+            <button
+              class="btn btn-ghost me-2"
+              data-aos="fade-right"
+              data-aos-delay="100"
+            >
+              Learn More
+            </button>
+            <button
+              class="btn btn-solid"
+              data-aos="fade-left"
+              data-aos-delay="150"
+            >
+              Get A Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Section 2: intro + three photos -->
+      <section class="section-intro">
+        <div class="row g-4 align-items-center">
+          <div
+            class="col-lg-5 intro-text"
+            data-aos="fade-right"
+            data-aos-duration="800"
+          >
+            <h3>Interior Minimal Construction</h3>
+            <p>
+              We focus on clean, efficient designs that bring balance and calm
+              to modern living. Our team works on every detail — from material
+              selection to lighting — to create functional, beautiful homes.
+            </p>
+            <a class="btn btn-outline-secondary btn-sm mt-2" href="#"
+              >View More</a
+            >
+          </div>
+
+          <div class="col-lg-7">
+            <div class="photo-grid">
+              <!-- Photo 1 -->
+              <div
+                class="photo-card"
+                data-photo='{"title":"Living Room - Minimal","desc":"Open plan living with neutral palette and integrated lighting.","headerImage":"Services/download (11).jpeg","angles":["Services/download (11).jpeg","Services/download (12).jpeg","Services/download (13).jpeg"]}'
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
+                <img
+                  src="Services/download (11).jpeg"
+                  alt="living room minimal"
+                />
+                <div
+                  class="cta-slide"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Open details"
+                >
+                  <i>🔍</i>
+                  <span>View Details</span>
+                </div>
+              </div>
+
+              <!-- Photo 2 -->
+              <div
+                class="photo-card"
+                data-photo='{"title":"Kitchen Design","desc":"Custom cabinetry and integrated appliances for a clean look.","headerImage":"Services/download (12).jpeg","angles":["Services/download (12).jpeg","Services/download (13).jpeg"]}'
+                data-aos="fade-up"
+                data-aos-delay="180"
+              >
+                <img src="Services/download (12).jpeg" alt="kitchen" />
+                <div
+                  class="cta-slide"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Open details"
+                >
+                  <i>🔍</i>
+                  <span>View Details</span>
+                </div>
+              </div>
+
+              <!-- Photo 3 -->
+              <div
+                class="photo-card"
+                data-photo='{"title":"Bedroom Calm","desc":"Soft tones and custom storage for restful spaces.","headerImage":"Services/download (13).jpeg","angles":["Services/download (13).jpeg"]}'
+                data-aos="fade-up"
+                data-aos-delay="260"
+              >
+                <img src="Services/download (13).jpeg" alt="bedroom calm" />
+                <div
+                  class="cta-slide"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Open details"
+                >
+                  <i>🔍</i>
+                  <span>View Details</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Testimonials (carousel with 4 photos per page) -->
+      <section class="testimonials">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="m-0" data-aos="fade-right">Our Projects Gallery</h4>
+          <div>
+            <button
+              class="btn btn-sm btn-outline-secondary me-1"
+              data-bs-target="#testimonialsCarousel"
+              data-bs-slide="prev"
+            >
+              ‹
+            </button>
+            <button
+              class="btn btn-sm btn-outline-secondary"
+              data-bs-target="#testimonialsCarousel"
+              data-bs-slide="next"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="testimonialsCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div
+              class="carousel-item active"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
+              <div class="testimonial-grid">
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="100"
+                >
+                  <img
+                    src="Services/Sectional Sofas - Overstock.jpeg"
+                    alt="project 1"
+                  />
+                </div>
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="150"
+                >
+                  <img
+                    src="Services/Minimalist Living Room Ideas to Maximize Space.jpeg"
+                    alt="project 2"
+                  />
+                </div>
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="200"
+                >
+                  <img
+                    src="Services/Luxurious Minimalist Living Room Inspiration.jpeg"
+                    alt="project 3"
+                  />
+                </div>
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="250"
+                >
+                  <img
+                    src="Services/Knaack U-Shaped Velvet Oversized Sectional Sofa  brownVelvet.jpeg"
+                    alt="project 4"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div
+              class="carousel-item"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
+              <div class="testimonial-grid">
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="100"
+                >
+                  <img src="Services/download (11).jpeg" alt="project 5" />
+                </div>
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="150"
+                >
+                  <img src="Services/download (12).jpeg" alt="project 6" />
+                </div>
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="200"
+                >
+                  <img src="Services/download (13).jpeg" alt="project 7" />
+                </div>
+                <div
+                  class="testimonial-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="250"
+                >
+                  <img src="Services/download (14).jpeg" alt="project 8" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Feature with image + text -->
+      <section class="feature">
+        <div class="feature-img" data-aos="fade-right" data-aos-duration="800">
+          <img
+            src="Home-Photo/Color Harmony Palettes 🎨 _ Curated Whole House Paint Palettes for Timeless & Trendy Homes _ Perfect.jpeg"
+            alt="feature image"
+            style="width: 100%; height: 100%; object-fit: cover"
+          />
+        </div>
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-delay="120">
+          <h4>Elegant Minimal Living Room</h4>
+          <p style="color: var(--muted)">
+            For the elegant minimal living room design, furniture arrangements
+            are kept simple but supportive. Subtle tones and integrated lighting
+            ensure a calm and comfortable mood. Our design approach balances
+            functionality and aesthetics to deliver spaces that feel both modern
+            and timeless.
+          </p>
+          <ul style="color: var(--muted)">
+            <li>Custom millwork & integrated lighting</li>
+            <li>Neutral palette with warm accents</li>
+            <li>Maximized natural light and functional layout</li>
+          </ul>
+          <a class="btn btn-outline-secondary btn-sm mt-2" href="#"
+            >See Project</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: when user clicks photo CTA -->
+    <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div
+          class="modal-content"
+          style="border-radius: 12px; overflow: hidden"
+        >
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="photoModalLabel">Project</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div
+                  id="modalCarousel"
+                  class="carousel slide"
+                  data-bs-ride="carousel"
+                >
+                  <div class="carousel-inner" id="modalCarouselInner">
+                    <!-- JS inserts carousel items here -->
+                  </div>
+                  <button
+                    class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#modalCarousel"
+                    data-bs-slide="prev"
+                  >
+                    <span
+                      class="carousel-control-prev-icon"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button
+                    class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#modalCarousel"
+                    data-bs-slide="next"
+                  >
+                    <span
+                      class="carousel-control-next-icon"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div
+                  style="
+                    border-radius: 8px;
+                    overflow: hidden;
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <img
+                    id="modalHeaderImg"
+                    src=""
+                    alt="Project"
+                    style="
+                      width: 100%;
+                      height: auto;
+                      object-fit: cover;
+                      display: none;
+                    "
+                  />
+                </div>
+                <h5 id="modalTitle">Title</h5>
+                <p id="modalDesc" style="color: var(--muted)"></p>
+                <hr />
+                <h6>Design Details</h6>
+                <ul style="color: var(--muted)">
+                  <li>Area: 120 m<sup>2</sup></li>
+                  <li>
+                    Materials: Natural oak, matte plaster, porcelain tiles
+                  </li>
+                  <li>Lighting: Recessed and accent LED</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-outline-warning btn-sm" href="#"
+                    >Request This Design</a
+                  >
+                  <a class="btn btn-outline-secondary btn-sm" href="#"
+                    >Download Plans</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <!-- Footer Column 1: Brand and Social -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <h5 class="footer-title">BuildCo</h5>
+            <p>
+              Your trusted partner in construction. We deliver high-quality
+              projects and exceptional service.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <!-- Footer Column 2: Quick Links -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <h5 class="footer-title">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Our Services</a></li>
+              <li><a href="#">Projects</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <!-- Footer Column 3: Latest Projects -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <h5 class="footer-title">Latest Projects</h5>
+            <div class="footer-thumbs">
+              <img src="testmonial/download (12).jpeg" alt="" />
+              <img
+                src="testmonial/Modern Living Room Designs _ Living Room Decor _ Luxury Living Room.jpeg"
+                alt=""
+              />
+              <img src="testmonial/scandinavian living rooms.jpeg" alt="" />
+              <img src="About-photo/download (13).jpeg" alt="" />
+            </div>
+          </div>
+          <!-- Footer Column 4: Contact Info -->
+          <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="400">
+            <h5 class="footer-title">Contact Us</h5>
+            <p><i class="fa fa-phone-alt"></i> +1 234 567 890</p>
+            <p><i class="fa fa-envelope"></i> info@buildco.com</p>
+            <p>
+              <i class="fa fa-map-marker-alt"></i> 123 Construction Ave, Builder
+              City
+            </p>
+          </div>
+        </div>
+        <hr style="border-color: rgba(0, 0, 0, 0.06)" />
+        <p class="text-center mt-3">
+          © <span id="copyYear"></span> BuildCo. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS (bundle includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Font Awesome (icons used in markup) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js"
+      defer
+    ></script>
+
+    <script>
+      // fill copyright year safely
+      const copyYearEl = document.getElementById("copyYear");
+      if (copyYearEl) copyYearEl.textContent = new Date().getFullYear();
+
+      // Initialize AOS
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.AOS) {
+          AOS.init({
+            once: true,
+            duration: 800,
+            easing: "ease-out-cubic",
+            mirror: false,
+          });
+        }
+
+        // Parallax-like subtle movement on hero bg (lightweight)
+        const heroBg = document.getElementById("heroBg");
+        if (heroBg && "requestAnimationFrame" in window) {
+          let lastScroll = window.scrollY;
+          let ticking = false;
+          window.addEventListener(
+            "scroll",
+            () => {
+              lastScroll = window.scrollY;
+              if (!ticking) {
+                window.requestAnimationFrame(() => {
+                  // move the bg slightly slower than scroll
+                  const translate = Math.min(lastScroll * 0.12, 80); // cap translate
+                  heroBg.style.transform = `scale(1.02) translateY(${translate}px)`;
+                  ticking = false;
+                });
+                ticking = true;
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        // Photo-card interaction + modal logic
+        const photoModalEl = document.getElementById("photoModal");
+        const photoModal = photoModalEl
+          ? new bootstrap.Modal(photoModalEl)
+          : null;
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDesc = document.getElementById("modalDesc");
+        const modalCarouselInner =
+          document.getElementById("modalCarouselInner");
+        const modalHeaderImg = document.getElementById("modalHeaderImg");
+
+        document.querySelectorAll(".photo-card").forEach((card, idx) => {
+          const cta = card.querySelector(".cta-slide");
+          function openModal() {
+            const data = JSON.parse(card.getAttribute("data-photo") || "{}");
+            modalTitle.textContent = data.title || "Project";
+            modalDesc.textContent = data.desc || "";
+            if (data.headerImage) {
+              modalHeaderImg.src = data.headerImage;
+              modalHeaderImg.style.display = "block";
+            } else {
+              modalHeaderImg.style.display = "none";
+            }
+            // build carousel items
+            modalCarouselInner.innerHTML = "";
+            const angles =
+              Array.isArray(data.angles) && data.angles.length
+                ? data.angles
+                : [card.querySelector("img").src];
+            angles.forEach((src, i) => {
+              const active = i === 0 ? "active" : "";
+              const div = document.createElement("div");
+              div.className = "carousel-item " + active;
+              div.innerHTML =
+                '<img src="' +
+                src +
+                '" class="d-block w-100" alt="Angle ' +
+                (i + 1) +
+                '" style="height:520px; object-fit:cover;">';
+              // add AOS attribute so modal images animate when modal opens
+              div.setAttribute("data-aos", "fade-up");
+              div.setAttribute("data-aos-duration", 700 + i * 50);
+              modalCarouselInner.appendChild(div);
+            });
+
+            if (photoModal) {
+              photoModal.show();
+              // refresh AOS so modal content animates (AOS must be global)
+              if (window.AOS) AOS.refresh();
+              // reset carousel to first slide
+              const modalCarEl = document.getElementById("modalCarousel");
+              const modalCar = bootstrap.Carousel.getInstance(modalCarEl);
+              if (modalCar) modalCar.to(0);
+            }
+          }
+
+          // open on click on CTA or image
+          if (cta) {
+            cta.addEventListener("click", openModal);
+            cta.addEventListener("keypress", (e) => {
+              if (e.key === "Enter" || e.key === " ") openModal();
+            });
+          }
+          const img = card.querySelector("img");
+          if (img) img.addEventListener("click", openModal);
+        });
+
+        // cleanup modal inner content on hide (optional)
+        if (photoModalEl) {
+          photoModalEl.addEventListener("hidden.bs.modal", function () {
+            modalCarouselInner.innerHTML = "";
+          });
+        }
+
+        // subtle entrance for testimonial carousel items when slide changes
+        const testimonialsCarouselEl = document.getElementById(
+          "testimonialsCarousel"
+        );
+        if (testimonialsCarouselEl) {
+          testimonialsCarouselEl.addEventListener("slid.bs.carousel", () => {
+            if (window.AOS) AOS.refresh(); // ensure newly visible slide animations run
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
